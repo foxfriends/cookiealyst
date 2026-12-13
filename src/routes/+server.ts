@@ -1,4 +1,5 @@
 import { redirect } from "@sveltejs/kit";
+import { env } from "$env/dynamic/private";
 
 const activeYear = Number.parseInt(env.ACTIVE_YEAR);
 
