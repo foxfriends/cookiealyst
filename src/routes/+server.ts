@@ -1,5 +1,7 @@
 import { redirect } from "@sveltejs/kit";
 
+const activeYear = Number.parseInt(env.ACTIVE_YEAR);
+
 export async function GET() {
-  redirect(303, "/2025");
+  redirect(303, `/${ACTIVE_YEAR}`);
 }
