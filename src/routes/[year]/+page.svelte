@@ -87,7 +87,7 @@
               action="/login"
               class="cast"
               method="POST"
-              {@attach enhance(async ({ result }) => applyAction(result))}
+              {@attach enhance(() => async ({ result }) => applyAction(result))}
             >
               <input type="hidden" value="/{data.year}" name="to" />
               <label for="account_id_2">

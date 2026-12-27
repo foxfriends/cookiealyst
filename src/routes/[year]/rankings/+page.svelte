@@ -59,8 +59,8 @@
               <tr>
                 <td><strong>Overall Ranking</strong></td>
                 {#each cookies as cookie (cookie.id)}
-                  {@const rank = publicRanking.indexOf(cookie.id)}
-                  {@const worseness = (rank / (cookies.length - 1)) * 100}
+                  {const rank = $derived(publicRanking.indexOf(cookie.id))}
+                  {const worseness = $derived((rank / (cookies.length - 1)) * 100)}
                   <td
                     style="background-color: color-mix(in oklch, rgb(131 245 127), rgb(235 167 141) {worseness}%)"
                   >
@@ -73,9 +73,9 @@
                 <tr>
                   <td><strong>{ranking.account_id}</strong></td>
                   {#each cookies as cookie (cookie.id)}
-                    {@const rank = ranking.rankings.find((rank) => rank.cookie_id === cookie.id)}
+                    {const rank = $derived(ranking.rankings.find((rank) => rank.cookie_id === cookie.id))}
                     {#if rank}
-                      {@const worseness = (rank.ranking / (cookies.length - 1)) * 100}
+                      {const worseness = $derived((rank.ranking / (cookies.length - 1)) * 100)}
                       <td
                         style="background-color: color-mix(in oklch, rgb(131 245 127), rgb(235 167 141) {worseness}%)"
                       >

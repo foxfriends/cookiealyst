@@ -111,7 +111,7 @@
   <form
     action="?/vote"
     method="POST"
-    {@attach enhance(async ({ result }) => {
+    {@attach enhance(() => async ({ result }) => {
       if (result.type === "success") window.location.reload();
       else applyAction(result);
     })}
