@@ -1,4 +1,4 @@
-import { Kemeny, matrixFromBallots } from "votes";
+import { Borda } from "votes";
 import type { Cookie, Database, Ranking } from "./Database";
 import sql from "pg-sql2";
 
@@ -14,25 +14,24 @@ export async function getPublicRanking(database: Database, year: number): Promis
       SELECT a.id AS account_id, jsonb_agg(r.*) AS rankings
         FROM accounts a
         JOIN LATERAL (
-          SELECT cookie_id
+          SELECT cookie_id, ranking
             FROM rankings
             WHERE account_id = a.id
             AND year = ${sql.value(year)}
-            ORDER BY ranking
         ) r ON true
         GROUP BY a.id
     `,
   );
 
-  const matrix = new Kemeny(
-    matrixFromBallots(
-      allRankings.map(({ rankings }) => ({
-        ranking: rankings.map((ranking) => [ranking.cookie_id]),
-        weight: 1,
-      })),
-      cookies.map((cookie) => cookie.id),
-    ),
-  );
+  const borda = new Borda({
+    candidates: cookies.map((cookie) => cookie.id),
+    ballots: allRankings.map(({ rankings }) => ({
+      ranking: rankings
+        .toSorted((a, b) => a.ranking - b.ranking)
+        .map((ranking) => [ranking.cookie_id]),
+      weight: 1,
+    })),
+  });
 
-  return matrix.ranking().flat();
+  return borda.ranking().flat();
 }
