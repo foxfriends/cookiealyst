@@ -1,10 +1,10 @@
 <script lang="ts">
-  import type { Cookie } from "$lib/Database";
-  import Icon from "$lib/components/Icon.svelte";
-  import Button from "$lib/components/Button.svelte";
+  import type { Cookie } from "#lib/Database";
+  import Icon from "#lib/components/Icon.svelte";
+  import Button from "#lib/components/Button.svelte";
   import { flip } from "svelte/animate";
   import type { ActionData } from "./$types";
-  import Error from "$lib/components/Error.svelte";
+  import Error from "#lib/components/Error.svelte";
   import { applyAction, enhance } from "$app/forms";
 
   const { cookies, form }: { cookies: Cookie[]; form?: ActionData } = $props();
@@ -111,11 +111,10 @@
   <form
     action="?/vote"
     method="POST"
-    use:enhance={() =>
-      async ({ result }) => {
-        if (result.type === "success") window.location.reload();
-        else applyAction(result);
-      }}
+    {@attach enhance(async ({ result }) => {
+      if (result.type === "success") window.location.reload();
+      else applyAction(result);
+    })}
   >
     <header>
       <h1>Cast Your Votes</h1>
@@ -124,8 +123,7 @@
     <div class="cookie-list">
       {#each ordered as cookie, i (cookie.id)}
         <div
-          class="ballot"
-          class:dragging={dragTarget === cookie.id}
+          class={["ballot", { dragging: dragTarget === cookie.id }]}
           style="--drag-y: {draggedY}px;"
           data-cookie={cookie.id}
           animate:flip={{ duration: 100 }}

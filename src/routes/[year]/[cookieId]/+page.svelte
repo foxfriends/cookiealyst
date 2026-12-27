@@ -1,15 +1,15 @@
 <script lang="ts">
   import { enhance } from "$app/forms";
-  import Icon from "$lib/components/Icon.svelte";
-  import Sheet from "$lib/components/Sheet.svelte";
+  import Icon from "#lib/components/Icon.svelte";
+  import Sheet from "#lib/components/Sheet.svelte";
   import InfoSection from "./InfoSection.svelte";
   import type { PageData } from "./$types";
-  import Button from "$lib/components/Button.svelte";
+  import Button from "#lib/components/Button.svelte";
   import Review from "./Review.svelte";
-  import { ordinal } from "$lib/ordinal";
-  import Prompt from "$lib/components/Prompt.svelte";
-  import Link from "$lib/components/Link.svelte";
-  import AccountStatus from "$lib/components/AccountStatus.svelte";
+  import { ordinal } from "#lib/ordinal";
+  import Prompt from "#lib/components/Prompt.svelte";
+  import Link from "#lib/components/Link.svelte";
+  import AccountStatus from "#lib/components/AccountStatus.svelte";
 
   const { data }: { data: PageData } = $props();
   const { cookie, year, reviews, account, rankings, publicRanking, isVoteActive } = $derived(data);
@@ -54,7 +54,7 @@
       <hr />
 
       {#if isVoteActive}
-        <form action="?/review" method="POST" use:enhance>
+        <form action="?/review" method="POST" {@attach enhance()}>
           <textarea name="comment" rows={4} placeholder="Leave a review"></textarea>
           <div class="actions">
             {#if !account}<p class="note">You must be signed in to leave a review</p>{/if}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import Snowflakes from "$lib/components/Snowflakes.svelte";
+  import Snowflakes from "#lib/components/Snowflakes.svelte";
 
   const { children }: { children: Snippet } = $props();
 </script>

@@ -2,10 +2,10 @@
 -- PostgreSQL database dump
 --
 
-\restrict 1p3DVwbBPhiEMIoR3MGpVqMK65Y3d2DaVwD3VI9eOOmrv5LaGx7MLgUbbYVdz4T
+\restrict WKranuzq88TwSHRkfI0oHjc4bJHza2rypxYCpr0TAhJhbCZZaMN96Lbals8JuNV
 
--- Dumped from database version 17.7 (Debian 17.7-3.pgdg13+1)
--- Dumped by pg_dump version 17.7 (Debian 17.7-3.pgdg13+1)
+-- Dumped from database version 17.10 (Debian 17.10-1.pgdg13+1)
+-- Dumped by pg_dump version 17.10 (Debian 17.10-1.pgdg13+1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -291,5 +291,5 @@ ALTER TABLE ONLY public.sessions
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 1p3DVwbBPhiEMIoR3MGpVqMK65Y3d2DaVwD3VI9eOOmrv5LaGx7MLgUbbYVdz4T
+\unrestrict WKranuzq88TwSHRkfI0oHjc4bJHza2rypxYCpr0TAhJhbCZZaMN96Lbals8JuNV
 

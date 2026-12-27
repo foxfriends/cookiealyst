@@ -1,6 +1,6 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 
-import type { Database } from "$lib/Database";
+import type { Database } from "#lib/Database";
 
 // for information about these interfaces
 declare global {

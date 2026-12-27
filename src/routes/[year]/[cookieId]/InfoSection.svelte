@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Title from "$lib/components/Title.svelte";
-  import type { Cookie } from "$lib/Database";
+  import Title from "#lib/components/Title.svelte";
+  import type { Cookie } from "#lib/Database";
 
   const { cookie }: { cookie: Cookie } = $props();
 </script>

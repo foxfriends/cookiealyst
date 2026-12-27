@@ -1,13 +1,13 @@
-import type { Cookie, Ranking } from "$lib/Database";
+import type { Cookie, Ranking } from "#lib/Database";
 import sql from "pg-sql2";
 import pg from "pg";
 import type { PageServerLoadEvent, Actions } from "./$types";
 import qs from "qs";
 import { error, fail } from "@sveltejs/kit";
-import { getPublicRanking } from "$lib/publicRanking";
-import { env } from "$env/dynamic/private";
+import { getPublicRanking } from "#lib/publicRanking";
+import { ACTIVE_YEAR } from "$app/env/private";
 
-const activeYear = Number.parseInt(env.ACTIVE_YEAR);
+const activeYear = Number.parseInt(ACTIVE_YEAR);
 
 export async function load(event: PageServerLoadEvent) {
   const year = Number.parseInt(event.params.year);

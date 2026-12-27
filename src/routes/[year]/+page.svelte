@@ -1,19 +1,19 @@
 <script lang="ts">
-  import Button from "$lib/components/Button.svelte";
-  import Sheet from "$lib/components/Sheet.svelte";
+  import Button from "#lib/components/Button.svelte";
+  import Sheet from "#lib/components/Sheet.svelte";
   import type { ActionData, PageData } from "./$types";
   import type { ActionData as LoginActionData } from "../login/$types";
   import CookieInfo from "./CookieInfo.svelte";
   import VoteCaster from "./VoteCaster.svelte";
   import { applyAction, enhance } from "$app/forms";
-  import Input from "$lib/components/Input.svelte";
-  import Prompt from "$lib/components/Prompt.svelte";
-  import Icon from "$lib/components/Icon.svelte";
-  import type { Cookie } from "$lib/Database";
-  import Title from "$lib/components/Title.svelte";
-  import Link from "$lib/components/Link.svelte";
-  import AccountStatus from "$lib/components/AccountStatus.svelte";
-  import Error from "$lib/components/Error.svelte";
+  import Input from "#lib/components/Input.svelte";
+  import Prompt from "#lib/components/Prompt.svelte";
+  import Icon from "#lib/components/Icon.svelte";
+  import type { Cookie } from "#lib/Database";
+  import Title from "#lib/components/Title.svelte";
+  import Link from "#lib/components/Link.svelte";
+  import AccountStatus from "#lib/components/AccountStatus.svelte";
+  import Error from "#lib/components/Error.svelte";
 
   const { data, form }: { data: PageData; form: ActionData | LoginActionData } = $props();
 
@@ -87,9 +87,7 @@
               action="/login"
               class="cast"
               method="POST"
-              use:enhance={() =>
-                async ({ result }) =>
-                  applyAction(result)}
+              {@attach enhance(async ({ result }) => applyAction(result))}
             >
               <input type="hidden" value="/{data.year}" name="to" />
               <label for="account_id_2">

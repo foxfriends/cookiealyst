@@ -1,4 +1,4 @@
-import { Database, type Cookie } from "$lib/Database";
+import { Database, type Cookie } from "#lib/Database";
 import { readFileSync } from "node:fs";
 import TOML from "toml";
 import pg from "pg";

@@ -1,4 +1,4 @@
-import { Kemeny, utils } from "votes";
+import { Kemeny, matrixFromBallots } from "votes";
 import type { Cookie, Database, Ranking } from "./Database";
 import sql from "pg-sql2";
 
@@ -14,7 +14,7 @@ export async function getPublicRanking(database: Database, year: number): Promis
       SELECT a.id AS account_id, jsonb_agg(r.*) AS rankings
         FROM accounts a
         JOIN LATERAL (
-          SELECT cookie_id, ranking
+          SELECT cookie_id
             FROM rankings
             WHERE account_id = a.id
             AND year = ${sql.value(year)}
@@ -25,7 +25,7 @@ export async function getPublicRanking(database: Database, year: number): Promis
   );
 
   const matrix = new Kemeny(
-    utils.matrixFromBallots(
+    matrixFromBallots(
       allRankings.map(({ rankings }) => ({
         ranking: rankings.map((ranking) => [ranking.cookie_id]),
         weight: 1,

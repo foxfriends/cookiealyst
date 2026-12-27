@@ -1,4 +1,4 @@
-import type { Account } from "$lib/Database";
+import type { Account } from "#lib/Database";
 import { error, fail, redirect, type Actions } from "@sveltejs/kit";
 import sql from "pg-sql2";
 import pg from "pg";

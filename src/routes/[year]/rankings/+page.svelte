@@ -1,12 +1,12 @@
 <script lang="ts">
-  import Icon from "$lib/components/Icon.svelte";
-  import Sheet from "$lib/components/Sheet.svelte";
+  import Icon from "#lib/components/Icon.svelte";
+  import Sheet from "#lib/components/Sheet.svelte";
   import type { PageData } from "./$types";
-  import { ordinal } from "$lib/ordinal";
-  import Prompt from "$lib/components/Prompt.svelte";
-  import Title from "$lib/components/Title.svelte";
-  import Link from "$lib/components/Link.svelte";
-  import AccountStatus from "$lib/components/AccountStatus.svelte";
+  import { ordinal } from "#lib/ordinal";
+  import Prompt from "#lib/components/Prompt.svelte";
+  import Title from "#lib/components/Title.svelte";
+  import Link from "#lib/components/Link.svelte";
+  import AccountStatus from "#lib/components/AccountStatus.svelte";
 
   const { data }: { data: PageData } = $props();
   const { cookies, year, account, rankings, publicRanking } = $derived(data);

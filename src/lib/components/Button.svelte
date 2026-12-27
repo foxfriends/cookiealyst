@@ -9,7 +9,7 @@
   }: { compact?: boolean; icon?: boolean } & HTMLButtonAttributes = $props();
 </script>
 
-<button class:compact class:icon {...props}>{@render children?.()}</button>
+<button class={{ compact, icon }} {...props}>{@render children?.()}</button>
 
 <style>
   button {

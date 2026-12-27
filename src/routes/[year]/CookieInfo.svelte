@@ -1,8 +1,8 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import Icon from "$lib/components/Icon.svelte";
-  import type { Cookie } from "$lib/Database";
-  import { ordinal } from "$lib/ordinal";
+  import Icon from "#lib/components/Icon.svelte";
+  import type { Cookie } from "#lib/Database";
+  import { ordinal } from "#lib/ordinal";
 
   const {
     cookie,

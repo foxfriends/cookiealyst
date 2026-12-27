@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Button from "$lib/components/Button.svelte";
-  import type { Comment, Ranking, Review } from "$lib/Database";
-  import { ordinal } from "$lib/ordinal";
+  import Button from "#lib/components/Button.svelte";
+  import type { Comment, Ranking, Review } from "#lib/Database";
+  import { ordinal } from "#lib/ordinal";
 
   const {
     review,
