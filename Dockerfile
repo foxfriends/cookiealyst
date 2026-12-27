@@ -1,6 +1,6 @@
 FROM node:26.15.0 AS source
 WORKDIR /app/
-COPY ./package.json ./package-lock.json ./svelte.config.js .
+COPY ./package.json ./package-lock.json ./vite.config.ts .
 RUN npm ci
 COPY tsconfig.json ./
 COPY ./src/ ./src/

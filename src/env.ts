@@ -1,7 +1,9 @@
+import { building } from "$app/env";
 import { defineEnvVars } from "@sveltejs/kit/env";
+import * as v from "valibot";
 
 export const variables = defineEnvVars({
-  ENV: {},
-  ACTIVE_YEAR: {},
-  DATABASE_URL: {},
+  ENV: { schema: building ? v.optional(v.string()) : v.string() },
+  ACTIVE_YEAR: { schema: building ? v.optional(v.string()) : v.string() },
+  DATABASE_URL: { schema: building ? v.optional(v.string()) : v.string() },
 });

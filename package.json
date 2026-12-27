@@ -24,6 +24,7 @@
     "pg": "^8.23.1",
     "pg-sql2": "^5.0.2",
     "qs": "^6.17.2",
+    "valibot": "^1.6.0",
     "votes": "^4.0.0"
   },
   "devDependencies": {
@@ -40,8 +41,8 @@
     "globals": "^15.12.0",
     "graphile-migrate": "^2.0.0-rc.2",
     "postcss": "^8.4.49",
-    "prettier": "^3.4.1",
-    "prettier-plugin-svelte": "^3.3.2",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
     "toml": "^5.0.1",

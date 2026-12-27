@@ -37,7 +37,9 @@
   </div>
 
   {#each review.comments as comment (comment.id)}
-    {const ranking = $derived(rankings.find((ranking) => ranking.account_id === comment.account_id))}
+    {const ranking = $derived(
+      rankings.find((ranking) => ranking.account_id === comment.account_id),
+    )}
     <div class="comment">
       <p class="meta">
         <strong class="name">{comment.account_id}</strong>

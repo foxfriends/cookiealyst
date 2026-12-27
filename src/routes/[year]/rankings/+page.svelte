@@ -73,7 +73,9 @@
                 <tr>
                   <td><strong>{ranking.account_id}</strong></td>
                   {#each cookies as cookie (cookie.id)}
-                    {const rank = $derived(ranking.rankings.find((rank) => rank.cookie_id === cookie.id))}
+                    {const rank = $derived(
+                      ranking.rankings.find((rank) => rank.cookie_id === cookie.id),
+                    )}
                     {#if rank}
                       {const worseness = $derived((rank.ranking / (cookies.length - 1)) * 100)}
                       <td
