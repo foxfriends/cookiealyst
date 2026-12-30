@@ -80,6 +80,7 @@ resource "docker_container" "cookiealyst" {
     "DATABASE_URL=${local.database_url}",
     "PORT=${local.internal_port}",
     "ACTIVE_YEAR=${var.active_year}",
+    "IMAGES_DIR=/app/static/images",
     "ENV=production",
   ]
 
